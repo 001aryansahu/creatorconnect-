@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/template :: head(title='Campaigns')}">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campaigns</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/campaigns.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<style>
+
+
+    @media screen and (min-width: 768px) {
+        .search-filter-container {
+            margin-top: 30px;
+            margin-left: 13px;
+        }
+    }
+</style>
+<body th:attr="data-role=${session.userRole}">
+    <!-- Preloader -->
+    <div th:replace="~{fragments/template :: preloader}"></div>
+
+    <!-- Navigation Bar -->
+    <nav th:replace="~{fragments/template :: navbar('campaigns')}"></nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="campaigns-container">
+            <div class="campaigns-header">
+                <h1>Available Campaigns</h1>
+                <div class="search-filter-container">
+                    <div class="search-box">
+                        <i class="fa-search fas"></i>
+                        <input type="text" placeholder="Search campaigns..." id="campaignSearch">
+                    </div>
+                    <div class="filter-box">
+                    <select id="categoryFilter">
+                            <option value="">All Categories</option>
+                            <option value="technology">Technology</option>
+                        <option value="fashion">Fashion</option>
+                        <option value="beauty">Beauty</option>
+                        <option value="food">Food & Beverage</option>
+                            <option value="fitness">Fitness</option>
+                            <option value="gaming">Gaming</option>
+                    </select>
+                    </div>
+                    <!-- <a th:if="${session.userRole == 'BRAND'}" href="/campaign/create" class="create-campaign-btn">
+                        <i class="fa-plus fas"></i> Create Campaign
+                    </a> -->
+                </div>
+            </div>
+            
+            <!-- Empty state when no campaigns are available -->
+            <div th:if="${campaigns == null or #lists.isEmpty(campaigns)}" class="empty-state">
+                <i class="fa-bullhorn fas"></i>
+                <h3>No Campaigns Available</h3>
+                <p>There are currently no active campaigns. Please check back later or explore other sections.</p>
+            </div>
+
+            <div class="campaigns-grid" id="campaignsGrid" th:if="${campaigns != null and not #lists.isEmpty(campaigns)}">
+                <!-- Real campaigns from database -->
+                <div th:each="campaign : ${campaigns}" 
+                     class="campaign-card" th:attr="data-category=${campaign.contentType}">
+                    <div class="campaign-image">
+                        <img th:src="${campaign.imageUrl != null ? campaign.imageUrl : 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80'}" alt="Campaign Image">
+                        <div class="campaign-category" th:text="${campaign.contentType}">Category</div>
+                    </div>
+                    <div class="campaign-content">
+                        <h3 class="campaign-title" th:text="${campaign.campaignName}">Campaign Title</h3>
+                        <p class="campaign-description" th:text="${campaign.campaignDescription}">Campaign description goes here...</p>
+                        
+                        <div class="campaign-platforms">
+                            <div class="platform-icon" th:if="${campaign.targetPlatforms != null and #strings.contains(campaign.targetPlatforms, 'instagram')}">
+                                <i class="fa-instagram fab"></i>
+                            </div>
+                            <div class="platform-icon" th:if="${campaign.targetPlatforms != null and #strings.contains(campaign.targetPlatforms, 'youtube')}">
+                                <i class="fa-youtube fab"></i>
+                            </div>
+                            <div class="platform-icon" th:if="${campaign.targetPlatforms != null and #strings.contains(campaign.targetPlatforms, 'tiktok')}">
+                                <i class="fa-tiktok fab"></i>
+                            </div>
+                            <div class="platform-icon" th:if="${campaign.targetPlatforms != null and #strings.contains(campaign.targetPlatforms, 'twitter')}">
+                                <i class="fa-twitter fab"></i>
+                            </div>
+                        </div>
+                        
+                        <div class="campaign-meta">
+                            <div class="campaign-budget">
+                                <i class="fa-dollar-sign fas"></i>
+                                <span th:text="${campaign.campaignBudget}">$500-$2000</span>
+                            </div>
+                            <div class="campaign-deadline">
+                                <i class="fa-calendar-alt fas"></i>
+                                <span th:text="'Deadline: ' + ${campaign.campaignDeadline}">Deadline: Jun 30, 2024</span>
+                            </div>
+                        </div>
+                        <!-- th:href="@{/campaign-apply(id=${campaign.id})}" -->
+                        <div class="campaign-actions">
+                            <a th:href="@{/campaign-details(id=${campaign.id})}" class="view-btn"><i class="fa-eye fas"></i> View Details</a>
+                            <a href="/buy" class="apply-btn"><i class="fa-paper-plane fas"></i> Apply Now</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Scripts -->
+    <th:block th:replace="~{fragments/template :: scripts}"></th:block>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Search functionality
+            const searchInput = document.getElementById('campaignSearch');
+            const campaignCards = document.querySelectorAll('.campaign-card');
+            
+            if (searchInput) {
+                searchInput.addEventListener('input', function() {
+                    const searchTerm = this.value.toLowerCase();
+                    let hasResults = false;
+                    
+                    campaignCards.forEach(card => {
+                        const title = card.querySelector('.campaign-title').textContent.toLowerCase();
+                        const description = card.querySelector('.campaign-description').textContent.toLowerCase();
+                        
+                        if (title.includes(searchTerm) || description.includes(searchTerm)) {
+                            card.style.display = 'block';
+                            hasResults = true;
+                        } else {
+                            card.style.display = 'none';
+                        }
+                    });
+                    
+                    // Show/hide no results message
+                    let noResultsEl = document.getElementById('noResultsMessage');
+                    if (!hasResults) {
+                        if (!noResultsEl) {
+                            noResultsEl = document.createElement('div');
+                            noResultsEl.id = 'noResultsMessage';
+                            noResultsEl.className = 'empty-state';
+                            noResultsEl.innerHTML = `
+                                <i class="fa-search fas"></i>
+                                <h3>No Matching Campaigns</h3>
+                                <p>We couldn't find any campaigns matching your search. Try different keywords or clear your search.</p>
+                            `;
+                            document.getElementById('campaignsGrid').after(noResultsEl);
+                        }
+                        noResultsEl.style.display = 'block';
+                    } else if (noResultsEl) {
+                        noResultsEl.style.display = 'none';
+                    }
+                });
+            }
+            
+            // Category filter
+        const categoryFilter = document.getElementById('categoryFilter');
+        
+            if (categoryFilter) {
+        categoryFilter.addEventListener('change', function() {
+                    const selectedCategory = this.value.toLowerCase();
+                    let hasResults = false;
+            
+            campaignCards.forEach(card => {
+                        const cardCategory = card.getAttribute('data-category').toLowerCase();
+                
+                        if (selectedCategory === '' || cardCategory.includes(selectedCategory)) {
+                    card.style.display = 'block';
+                            hasResults = true;
+                } else {
+                    card.style.display = 'none';
+                }
+                    });
+                    
+                    // Show/hide no results message
+                    let noResultsEl = document.getElementById('noResultsMessage');
+                    if (!hasResults) {
+                        if (!noResultsEl) {
+                            noResultsEl = document.createElement('div');
+                            noResultsEl.id = 'noResultsMessage';
+                            noResultsEl.className = 'empty-state';
+                            noResultsEl.innerHTML = `
+                                <i class="fa-filter fas"></i>
+                                <h3>No Matching Campaigns</h3>
+                                <p>We couldn't find any campaigns in this category. Try selecting a different category.</p>
+                            `;
+                            document.getElementById('campaignsGrid').after(noResultsEl);
+                        }
+                        noResultsEl.style.display = 'block';
+                    } else if (noResultsEl) {
+                        noResultsEl.style.display = 'none';
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html> 

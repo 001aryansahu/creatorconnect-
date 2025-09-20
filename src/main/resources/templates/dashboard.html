@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="fragments/template :: head(title='Dashboard')">
+    <title>Dashboard</title>
+    <!-- These will be replaced by the template -->
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body th:attr="data-role=${session.userRole}">
+    <!-- Preloader -->
+    <!-- <div th:replace="fragments/template :: preloader"></div> -->
+
+    <!-- Navigation Bar -->
+    <nav th:replace="fragments/template :: navbar('dashboard')"></nav>
+
+    <!-- Main Content -->
+    <main class="dashboard-content">
+        <!-- Creator View - Show Campaigns -->
+        <div th:if="${session.userRole == 'CREATOR'}" class="dashboard-container">
+            <div class="dashboard-header">
+                <h1>Available Campaigns</h1>
+                <div class="search-filter-container">
+                    <div class="search-box">
+                        <i class="fa-search fas"></i>
+                        <input type="text" placeholder="Search campaigns..." id="campaignSearch">
+                    </div>
+                    <div class="filter-box">
+                        <select id="categoryFilter">
+                            <option value="">All Categories</option>
+                            <option value="technology">Technology</option>
+                            <option value="fashion">Fashion</option>
+                            <option value="beauty">Beauty</option>
+                            <option value="food">Food & Beverage</option>
+                            <option value="fitness">Fitness</option>
+                            <option value="gaming">Gaming</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <div class="campaigns-grid" id="campaignsGrid" th:if="${campaigns != null or #lists.isEmpty(campaigns)}">
+                <!-- Campaign cards will be loaded here -->
+                <div class="campaign-card"    th:each="campaign : ${campaigns}" th:attr="data-category=${campaign.contentType}" >
+                    <div class="campaign-image">
+                        <img th:src="${campaign.imageUrl != null ? campaign.imageUrl : 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80'}" alt="Tech Gadget">
+                        <div class="campaign-category">Technology</div>
+                    </div>
+                    <div class="campaign-content">
+                        <h3  th:text="${campaign.campaignName}" class="campaign-title">New Smartwatch Product Launch</h3>
+                        <p class="campaign-description">We're looking for tech influencers to showcase our new smartwatch with health tracking features. Create engaging content highlighting the key features and your experience using it.</p>
+                        
+                        <div class="campaign-platforms">
+                            <div class="platform-icon"><i class="fa-instagram fab"></i></div>
+                            <div class="platform-icon"><i class="fa-youtube fab"></i></div>
+                            <div class="platform-icon"><i class="fa-tiktok fab"></i></div>
+                        </div>
+                        
+                        <div class="campaign-meta">
+                            <div class="campaign-budget">
+                                <i class="fa-dollar-sign fas"></i>
+                                <span>$500-$2000</span>
+                            </div>
+                            <div class="campaign-deadline">
+                                <i class="fa-calendar-alt fas"></i>
+                                <span>Deadline: Jun 30, 2024</span>
+                            </div>
+                        </div>
+                        
+                        <div class="campaign-actions">
+                            <a th:href="@{/campaign-details(id=${campaign.id})}" class="view-btn">View Details</a>
+                            <a href="/buy" class="apply-btn">Apply Now</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="campaign-card">
+                    <div class="campaign-image">
+                        <img src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Fashion">
+                        <div class="campaign-category">Fashion</div>
+                    </div>
+                    <div class="campaign-content">
+                        <h3 class="campaign-title">Summer Collection Showcase</h3>
+                        <p class="campaign-description">Join our summer fashion campaign! We're looking for fashion influencers to showcase our new summer collection. Create stylish content featuring our products in real-life settings.</p>
+                        
+                        <div class="campaign-platforms">
+                            <div class="platform-icon"><i class="fa-instagram fab"></i></div>
+                            <div class="platform-icon"><i class="fa-tiktok fab"></i></div>
+                        </div>
+                        
+                        <div class="campaign-meta">
+                            <div class="campaign-budget">
+                                <i class="fa-dollar-sign fas"></i>
+                                <span>$300-$1500</span>
+                            </div>
+                            <div class="campaign-deadline">
+                                <i class="fa-calendar-alt fas"></i>
+                                <span>Deadline: May 15, 2024</span>
+                            </div>
+                        </div>
+                        
+                        <div class="campaign-actions">
+                            <a href="/campaign-details" class="view-btn">View Details</a>
+                            <a href="/campaign-apply" class="apply-btn">Apply Now</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Brand View - Show Creators -->
+        <div th:if="${session.userRole != 'CREATOR'}" class="dashboard-container">
+            <div class="dashboard-header">
+                <h1>Discover Creators</h1>
+                <div class="search-filter-container">
+                    <div class="search-box">
+                        <i class="fa-search fas"></i>
+                        <input type="text" placeholder="Search creators..." id="creatorSearch">
+                    </div>
+                    <div class="filter-box">
+                        <select id="categoryFilter">
+                            <option value="">All Categories</option>
+                            <option value="technology">Technology</option>
+                            <option value="lifestyle">Lifestyle</option>
+                            <option value="fashion">Fashion</option>
+                            <option value="food">Food & Beverage</option>
+                            <option value="fitness">Fitness</option>
+                            <option value="gaming">Gaming</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+
+            <div class="creators-grid" id="creatorsGrid">
+                <!-- Creator cards will be loaded dynamically -->
+                <div th:if="${creators != null and not #lists.isEmpty(creators)}" th:each="creator : ${creators}" 
+                     class="creator-card" th:attr="data-category=${creator.category}">
+                    <div class="creator-header">
+                        <div class="creator-avatar">
+                            <img th:src="${creator.profilePhotoUrl != null ? creator.profilePhotoUrl : 'https://ui-avatars.com/api/?name=' + creator.nickname + '&background=random'}" th:alt="${creator.nickname}">
+                        </div>
+                        
+                        <div class="creator-info">
+                            <h3 th:text="${creator.nickname}">Creator Name</h3>
+                            <span class="creator-handle" th:text="'@' + ${creator.nickname != null ? creator.nickname.toLowerCase().replace(' ', '') : ''}">@handle</span>
+                        </div>
+                    </div>
+                    <div class="creator-stats">
+                        <div class="stat" th:if="${creator.instagramFollowers != null}">
+                            <span class="stat-value" th:text="${creator.instagramFollowers}">0</span>
+                            <span class="stat-label">Instagram</span>
+                        </div>
+                        <div class="stat" th:if="${creator.youtubeSubscribers != null}">
+                            <span class="stat-value" th:text="${creator.youtubeSubscribers}">0</span>
+                            <span class="stat-label">YouTube</span>
+                        </div>
+                        <div class="stat" th:if="${creator.tiktokFollowers != null}">
+                            <span class="stat-value" th:text="${creator.tiktokFollowers}">0</span>
+                            <span class="stat-label">Whatsapp</span>
+                        </div>
+                    </div>
+                    <div class="creator-categories">
+                        <span class="category-tag" th:text="${creator.category}">Category</span>
+                        <span th:if="${creator.contentTags != null}" th:each="tag : ${#strings.arraySplit(creator.contentTags, ',')}" class="category-tag" th:text="${#strings.trim(tag)}">Tag</span>
+                    </div>
+                    <p class="creator-bio" th:text="${creator.bio}">Creator bio</p>
+                    <div class="creator-social">
+                        <a th:if="${creator.instagramFollowers != null}" th:href="'https://www.instagram.com/' + ${creator.instagramHandle}" class="instagram social-icon">
+                            <i class="fa-instagram fab"></i>
+                            <span th:text="${creator.instagramFollowers}">0</span>
+                        </a>
+                        <a th:if="${creator.youtubeSubscribers != null}" th:href="'https://www.youtube.com/channel/' + ${creator.youtubeChannel}" class="social-icon youtube">
+                            <i class="fa-youtube fab"></i>
+                            <span th:text="${creator.youtubeSubscribers}">0</span>
+                        </a>
+                        <a th:if="${creator.tiktokFollowers != null}" th:href="'https://wa.me/' + ${creator.tiktokHandle}" class="social-icon tiktok" style="background-color: rgb(80, 225, 80);">
+                            <i class="fa-whatsapp fab"></i>
+                            <span th:text="${creator.tiktokFollowers}">0</span>
+                        </a>
+                    </div>
+                    <div class="creator-actions">
+                        <!-- <a th:href="@{/profile(id=${creator.id})}" class="btn btn-primary">View Profile</a> -->
+                    </div>
+                </div>
+                
+                <!-- Placeholder cards for when no creators are loaded -->
+                <div th:if="${creators == null or #lists.isEmpty(creators)}" class="creator-card placeholder" data-category="technology,lifestyle">
+                    <div class="creator-header">
+                        <div class="creator-avatar">
+                            <img src="https://ui-avatars.com/api/?name=John+Doe&background=random" alt="John Doe">
+                        </div>
+                        <div class="creator-info">
+                            <h3>John Doe</h3>
+                            <span class="creator-handle">@johndoe</span>
+                        </div>
+                    </div>
+                    <div class="creator-stats">
+                        <div class="stat">
+                            <span class="stat-value">232k</span>
+                            <span class="stat-label">Followers</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-value">4.8</span>
+                            <span class="stat-label">Rating</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-value">42</span>
+                            <span class="stat-label">Campaigns</span>
+                        </div>
+                    </div>
+                    <div class="creator-categories">
+                        <span class="category-tag">Technology</span>
+                        <span class="category-tag">Lifestyle</span>
+                    </div>
+                    <p class="creator-bio">Tech and lifestyle content creator. Specializing in gadget reviews and productivity tips.</p>
+                    <div class="creator-social">
+                        <a href="#" class="instagram social-icon">
+                            <i class="fa-instagram fab"></i>
+                            <span>75.2K</span>
+                        </a>
+                        <a href="#" class="social-icon youtube">
+                            <i class="fa-youtube fab"></i>
+                            <span>32.8K</span>
+                        </a>
+                        <a href="#" class="social-icon tiktok">
+                            <i class="fa-tiktok fab"></i>
+                            <span>18.5K</span>
+                        </a>
+                    </div>
+                    <div class="creator-actions">
+                        <a href="/buy" class="btn btn-primary">View Profiles</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    </main>
+
+    <!-- Footer -->
+    <!-- <footer th:replace="fragments/template :: footer"></footer> -->
+
+    <!-- Scripts -->
+    <th:block th:replace="fragments/template :: scripts"></th:block>
+    <script src="/js/dashboard.js"></script>
+
+    <!-- Add campaign styling for creator view -->
+    <style th:if="${session.userRole == 'CREATOR'}">
+        .campaigns-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+        }
+        
+        .campaign-card {
+            background: rgba(26, 26, 46, 0.6);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(0, 238, 255, 0.2);
+            transition: all 0.3s ease;
+        }
+        
+        .campaign-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+            border-color: var(--primary-color);
+        }
+        
+        .campaign-image {
+            height: 200px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .campaign-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .campaign-card:hover .campaign-image img {
+            transform: scale(1.05);
+        }
+        
+        .campaign-category {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+            color: var(--dark-color);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+        
+        .campaign-content {
+            padding: 20px;
+        }
+        
+        .campaign-title {
+            color: var(--light-color);
+            font-size: 20px;
+            margin-bottom: 10px;
+        }
+        
+        .campaign-description {
+            color: var(--light-color);
+            opacity: 0.8;
+            margin-bottom: 15px;
+            font-size: 14px;
+            line-height: 1.5;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        
+        .campaign-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 20px;
+            padding-top: 15px;
+            border-top: 1px solid rgba(0, 238, 255, 0.2);
+        }
+        
+        .campaign-budget {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            color: var(--primary-color);
+            font-weight: bold;
+        }
+        
+        .campaign-deadline {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            color: var(--light-color);
+            font-size: 14px;
+        }
+        
+        .campaign-platforms {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        
+        .platform-icon {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: rgba(0, 238, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary-color);
+            font-size: 14px;
+        }
+        
+        .campaign-actions {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+        }
+        
+        .view-btn {
+            background: transparent;
+            color: var(--primary-color);
+            border: 1px solid var(--primary-color);
+            padding: 8px 15px;
+            border-radius: 5px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+        
+        .view-btn:hover {
+            background: rgba(0, 238, 255, 0.1);
+            transform: translateY(-2px);
+        }
+        
+        .apply-btn {
+            background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+            color: var(--dark-color);
+            border: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .apply-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--neon-shadow);
+        }
+    </style>
+</body>
+</html> 

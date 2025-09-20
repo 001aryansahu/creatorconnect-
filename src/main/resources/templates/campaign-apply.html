@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apply for Campaign</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .application-container {
+            max-width: 800px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        .application-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+        
+        .back-button {
+            margin-right: 15px;
+            background-color: #f8f9fa;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #4361ee;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .back-button:hover {
+            background-color: #4361ee;
+            color: white;
+        }
+        
+        .application-title h1 {
+            font-size: 24px;
+            color: #2b2d42;
+            margin: 0;
+        }
+
+        .campaign-summary {
+            background-color: white;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            display: flex;
+            align-items: center;
+        }
+
+        .campaign-image {
+            width: 100px;
+            height: 100px;
+            border-radius: 12px;
+            overflow: hidden;
+            margin-right: 20px;
+            flex-shrink: 0;
+        }
+
+        .campaign-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .campaign-info h2 {
+            font-size: 20px;
+            color: #2b2d42;
+            margin: 0 0 10px 0;
+        }
+
+        .campaign-info p {
+            margin: 0 0 5px 0;
+            color: #6c757d;
+            font-size: 14px;
+        }
+        
+        .campaign-info .brand {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        
+        .campaign-info .brand img {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            margin-right: 8px;
+        }
+
+        .application-form {
+            background-color: white;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .form-section {
+            margin-bottom: 30px;
+        }
+
+        .form-section:last-child {
+            margin-bottom: 0;
+        }
+
+        .form-section h2 {
+            font-size: 18px;
+            color: #2b2d42;
+            margin: 0 0 20px 0;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #e9ecef;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #2b2d42;
+            font-size: 14px;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #e9ecef;
+            border-radius: 8px;
+            font-size: 15px;
+            color: #2b2d42;
+            background-color: #f8f9fa;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #4361ee;
+            box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.1);
+        }
+
+        .form-group textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .form-group .help-text {
+            font-size: 13px;
+            color: #6c757d;
+            margin-top: 5px;
+        }
+        
+        .form-group .input-group {
+            display: flex;
+            align-items: center;
+        }
+        
+        .form-group .input-group input {
+            flex: 1;
+            border-top-right-radius: 0;
+            border-bottom-right-radius: 0;
+        }
+        
+        .form-group .input-group .input-group-append {
+            background-color: #f8f9fa;
+            border: 1px solid #e9ecef;
+            border-left: none;
+            padding: 12px 15px;
+            border-top-right-radius: 8px;
+            border-bottom-right-radius: 8px;
+            color: #6c757d;
+            font-size: 15px;
+        }
+        
+        .form-check {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 15px;
+        }
+        
+        .form-check input {
+            margin-top: 5px;
+            margin-right: 10px;
+        }
+
+        .form-check label {
+            font-size: 14px;
+            color: #2b2d42;
+            font-weight: normal;
+        }
+        
+        .file-upload {
+            position: relative;
+            display: inline-block;
+            width: 100%;
+        }
+
+        .file-upload input[type="file"] {
+            position: absolute;
+            left: 0;
+            top: 0;
+            opacity: 0;
+            width: 100%;
+            height: 100%;
+            cursor: pointer;
+        }
+
+        .file-upload-label {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px 15px;
+            background-color: #f8f9fa;
+            border: 1px dashed #4361ee;
+            border-radius: 8px;
+            color: #4361ee;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .file-upload-label:hover {
+            background-color: rgba(67, 97, 238, 0.05);
+        }
+        
+        .file-upload-label i {
+            margin-right: 10px;
+            font-size: 18px;
+        }
+        
+        .file-preview {
+            margin-top: 15px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .file-item {
+            position: relative;
+            width: 100px;
+            height: 100px;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+        
+        .file-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .file-item .remove-file {
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            width: 20px;
+            height: 20px;
+            background-color: rgba(231, 74, 59, 0.8);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 12px;
+        }
+
+        .form-actions {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+        }
+
+        .btn-secondary {
+            background-color: #f8f9fa;
+            color: #2b2d42;
+            border: 1px solid #e9ecef;
+            padding: 12px 25px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        .btn-secondary:hover {
+            background-color: #e9ecef;
+        }
+
+        .btn-primary {
+            background: linear-gradient(45deg, #4361ee, #4cc9f0);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(67, 97, 238, 0.2);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(67, 97, 238, 0.3);
+        }
+
+        @media (max-width: 768px) {
+            .campaign-summary {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .campaign-image {
+                margin-right: 0;
+                margin-bottom: 15px;
+            }
+
+            .form-actions {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .btn-secondary, .btn-primary {
+                width: 100%;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Preloader -->
+    <div class="preloader">
+        <div class="loader">
+            <div class="loader-circle"></div>
+            <div class="loader-circle"></div>
+            <div class="loader-circle"></div>
+            <div class="loader-text">LOADING...</div>
+        </div>
+    </div>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <!-- Logo -->
+            <div class="nav-logo">
+                <a href="dashboard.html">
+                    <span class="logo-text">CreatorConnect</span>
+                </a>
+            </div>
+
+            <!-- Navigation Links -->
+            <ul class="nav-links">
+                <li><a href="dashboard.html">Dashboard</a></li>
+                <li><a href="#">Explore</a></li>
+                <li><a href="#">Messages</a></li>
+                <li><a href="#">Analytics</a></li>
+                <li><a href="#" class="campaigns-link">Campaigns</a></li>
+            </ul>
+
+            <!-- Right Side Navigation Items -->
+            <div class="nav-right">
+                <!-- Action Button (Only visible for brands) -->
+                <a href="campaign-form.html" class="action-btn brand-only" id="newCampaignBtn">
+                    <i class="fa-plus fas"></i>
+                    <span>New Campaign</span>
+                </a>
+
+                <!-- Profile Logo with Dropdown -->
+                <div class="profile-container">
+                    <div class="profile-logo">
+                        <img src="https://ui-avatars.com/api/?name=User&background=random" alt="Profile" id="profileImage">
+                    </div>
+                    <div class="profile-dropdown">
+                        <ul>
+                            <li>
+                                <a href="#" id="viewProfileLink">
+                                    <i class="fa-user fas"></i>
+                                    My Profile
+                                </a>
+                            </li>
+                            <li>
+                                <a href="#">
+                                    <i class="fa-cog fas"></i>
+                                    Settings
+                                </a>
+                            </li>
+                            <li>
+                                <a href="#" id="editProfileLink">
+                                    <i class="fa-edit fas"></i>
+                                    Edit Profile
+                                </a>
+                            </li>
+                            <li class="divider"></li>
+                            <li>
+                                <a href="index.html" class="logout">
+                                    <i class="fa-sign-out-alt fas"></i>
+                                    Logout
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mobile Menu Toggle -->
+            <div class="mobile-toggle">
+                <i class="fa-bars fas"></i>
+            </div>
+        </div>
+    </nav>
+
+
+
+    <!-- Application Content -->
+        <div class="application-container">
+            <div class="application-header">
+            <a href="campaign-details.html" class="back-button">
+                <i class="fa-arrow-left fas"></i>
+            </a>
+            <div class="application-title">
+                <h1>Apply for Campaign</h1>
+            </div>
+            </div>
+
+            <div class="campaign-summary">
+                <div class="campaign-image">
+                <img src="https://source.unsplash.com/random/300x300/?summer,fashion" alt="Summer Collection Campaign">
+            </div>
+            <div class="campaign-info">
+                <div class="brand">
+                    <img src="https://ui-avatars.com/api/?name=Brand+X&background=random" alt="Brand X">
+                    <span>Brand X</span>
+                </div>
+                <h2>Summer Collection Promotion</h2>
+                <p><strong>Budget:</strong> $1,000 - $2,000</p>
+                <p><strong>Deadline:</strong> August 30, 2023</p>
+            </div>
+        </div>
+
+        <form class="application-form" id="campaignApplicationForm">
+            <div class="form-section">
+                <h2>Your Information</h2>
+                <div class="form-group">
+                    <label for="fullName">Full Name</label>
+                    <input type="text" id="fullName" name="fullName" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="phone">Phone Number</label>
+                    <input type="tel" id="phone" name="phone" required>
+                </div>
+            </div>
+
+                <div class="form-section">
+                <h2>Social Media Profiles</h2>
+                    <div class="form-group">
+                    <label for="instagramHandle">Instagram Handle</label>
+                    <div class="input-group">
+                        <input type="text" id="instagramHandle" name="instagramHandle" placeholder="username">
+                        <div class="input-group-append">@instagram.com</div>
+                    </div>
+                </div>
+                        <div class="form-group">
+                    <label for="instagramFollowers">Instagram Followers</label>
+                    <input type="number" id="instagramFollowers" name="instagramFollowers" placeholder="e.g. 10000">
+                        </div>
+                        <div class="form-group">
+                    <label for="tiktokHandle">TikTok Handle</label>
+                    <div class="input-group">
+                        <input type="text" id="tiktokHandle" name="tiktokHandle" placeholder="username">
+                        <div class="input-group-append">@tiktok.com</div>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                    <label for="tiktokFollowers">TikTok Followers</label>
+                    <input type="number" id="tiktokFollowers" name="tiktokFollowers" placeholder="e.g. 10000">
+                    </div>
+                </div>
+
+                <div class="form-section">
+                <h2>Your Proposal</h2>
+                            <div class="form-group">
+                    <label for="proposedRate">Your Proposed Rate ($)</label>
+                    <input type="number" id="proposedRate" name="proposedRate" required>
+                    <div class="help-text">Enter your proposed rate for this campaign within the budget range.</div>
+                            </div>
+                            <div class="form-group">
+                    <label for="contentIdeas">Content Ideas</label>
+                    <textarea id="contentIdeas" name="contentIdeas" placeholder="Describe your ideas for content creation for this campaign..." required></textarea>
+                        </div>
+                            <div class="form-group">
+                    <label for="portfolioLinks">Portfolio Links</label>
+                    <textarea id="portfolioLinks" name="portfolioLinks" placeholder="Share links to your previous work or portfolio..."></textarea>
+                            </div>
+                            <div class="form-group">
+                    <label>Upload Examples of Your Work</label>
+                    <div class="file-upload">
+                        <input type="file" id="portfolioFiles" name="portfolioFiles" multiple accept="image/*,video/*">
+                        <label for="portfolioFiles" class="file-upload-label">
+                            <i class="fa-cloud-upload-alt fas"></i>
+                            <span>Choose files</span>
+                        </label>
+                            </div>
+                    <div class="file-preview" id="filePreview"></div>
+                    <div class="help-text">You can upload images or videos (max 5 files, 10MB each)</div>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                <h2>Additional Information</h2>
+                    <div class="form-group">
+                    <label for="availability">Availability</label>
+                    <select id="availability" name="availability" required>
+                        <option value="">Select your availability</option>
+                        <option value="immediate">Immediate</option>
+                        <option value="1week">Within 1 week</option>
+                        <option value="2weeks">Within 2 weeks</option>
+                        <option value="1month">Within 1 month</option>
+                    </select>
+                    </div>
+                <div class="form-group">
+                    <label for="additionalInfo">Additional Information</label>
+                    <textarea id="additionalInfo" name="additionalInfo" placeholder="Any additional information you'd like to share..."></textarea>
+                </div>
+                <div class="form-check">
+                    <input type="checkbox" id="termsAgreement" name="termsAgreement" required>
+                    <label for="termsAgreement">I agree to the terms and conditions of this campaign and confirm that all information provided is accurate.</label>
+                    </div>
+                </div>
+
+            <div class="form-actions">
+                <a href="campaign-details.html" class="btn-secondary">Cancel</a>
+                <button type="submit" class="btn-primary">Submit Application</button>
+                </div>
+            </form>
+        </div>
+
+    <script src="js/dashboard.js"></script>
+    <script>
+        // Hide preloader when page is loaded
+        window.addEventListener('load', function() {
+            const preloader = document.querySelector('.preloader');
+            if (preloader) {
+                preloader.style.opacity = '0';
+                setTimeout(() => {
+                    preloader.style.display = 'none';
+                }, 500);
+            }
+        });
+        
+        // Get campaign ID from URL parameter
+        const urlParams = new URLSearchParams(window.location.search);
+        const campaignId = urlParams.get('id');
+        
+        // In a real application, you would fetch the campaign details based on the ID
+        console.log('Applying for campaign ID:', campaignId);
+        
+        // Handle file uploads
+        const fileInput = document.getElementById('portfolioFiles');
+        const filePreview = document.getElementById('filePreview');
+        
+        fileInput.addEventListener('change', function() {
+            filePreview.innerHTML = '';
+            
+            if (this.files.length > 5) {
+                alert('You can upload a maximum of 5 files.');
+                this.value = '';
+                return;
+            }
+            
+            for (let i = 0; i < this.files.length; i++) {
+                const file = this.files[i];
+                
+                if (file.size > 10 * 1024 * 1024) {
+                    alert('File size should not exceed 10MB.');
+                    this.value = '';
+                    filePreview.innerHTML = '';
+                    return;
+                }
+                
+                const fileItem = document.createElement('div');
+                fileItem.className = 'file-item';
+                
+                const img = document.createElement('img');
+                img.src = URL.createObjectURL(file);
+                
+                const removeBtn = document.createElement('div');
+                removeBtn.className = 'remove-file';
+                removeBtn.innerHTML = '<i class="fa-times fas"></i>';
+                removeBtn.addEventListener('click', function() {
+                    fileItem.remove();
+                    // Note: This doesn't actually remove the file from the input
+                    // In a real application, you would need to handle this properly
+                });
+                
+                fileItem.appendChild(img);
+                fileItem.appendChild(removeBtn);
+                filePreview.appendChild(fileItem);
+            }
+        });
+        
+        // Handle form submission
+        document.getElementById('campaignApplicationForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // In a real application, you would send the form data to the server
+            alert('Your application has been submitted successfully!');
+            
+            // Redirect to dashboard
+            window.location.href = 'dashboard.html';
+        });
+    </script>
+</body>
+</html> 

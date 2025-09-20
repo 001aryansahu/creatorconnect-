@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Creator Profile</title>
+    <link rel="stylesheet" href="css/profile.css">
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .profile-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .profile-header {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            margin-bottom: 40px;
+            padding-bottom: 30px;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+        }
+        
+        .profile-avatar {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 3px solid var(--primary-color);
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+            position: relative;
+        }
+        
+        .profile-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .profile-info {
+            flex: 1;
+        }
+        
+        .profile-name {
+            font-size: 2rem;
+            margin-bottom: 5px;
+            color: var(--text-color);
+        }
+        
+        .profile-handle {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            margin-bottom: 15px;
+            display: block;
+        }
+        
+        .profile-stats {
+            display: flex;
+            gap: 30px;
+            margin-bottom: 20px;
+        }
+        
+        .stat {
+            text-align: center;
+        }
+        
+        .stat-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            display: block;
+        }
+        
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+        
+        .profile-bio {
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+        
+        .profile-categories {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 30px;
+        }
+        
+        .category-tag {
+            background-color: rgba(67, 97, 238, 0.1);
+            color: var(--primary-color);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+        }
+        
+        .profile-social {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+        
+        .social-icon {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            padding: 8px 15px;
+            border-radius: 5px;
+            color: white;
+            text-decoration: none;
+            font-size: 0.9rem;
+        }
+        
+        .instagram {
+            background: linear-gradient(45deg, #405DE6, #5851DB, #833AB4, #C13584, #E1306C, #FD1D1D);
+        }
+        
+        .youtube {
+            background-color: #FF0000;
+        }
+        
+        .tiktok {
+            background-color: #000000;
+        }
+        
+        .twitter {
+            background-color: #1DA1F2;
+        }
+        
+        .profile-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 30px;
+        }
+        
+        .profile-section {
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            padding: 25px;
+            margin-bottom: 30px;
+        }
+        
+        .section-title {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            color: var(--text-color);
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 50px;
+            height: 3px;
+            background-color: var(--primary-color);
+        }
+        
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 15px;
+        }
+        
+        .portfolio-item {
+            border-radius: 8px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .portfolio-item img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            transition: transform 0.3s;
+        }
+        
+        .portfolio-item:hover img {
+            transform: scale(1.05);
+        }
+        
+        .campaign-card {
+            display: flex;
+            gap: 15px;
+            padding: 15px;
+            border-radius: 8px;
+            background-color: #f8f9fa;
+            margin-bottom: 15px;
+            transition: transform 0.3s;
+        }
+        
+        .campaign-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .campaign-image {
+            width: 80px;
+            height: 80px;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        
+        .campaign-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .campaign-details {
+            flex: 1;
+        }
+        
+        .campaign-title {
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+        
+        .campaign-brand {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-bottom: 5px;
+        }
+        
+        .campaign-date {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+        
+        .contact-btn {
+            display: inline-block;
+            background-color: var(--primary-color);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: background-color 0.3s;
+        }
+        
+        .contact-btn:hover {
+            background-color: var(--primary-dark);
+        }
+        
+        @media (max-width: 768px) {
+            .profile-header {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .profile-stats {
+                justify-content: center;
+            }
+            
+            .profile-social {
+                justify-content: center;
+            }
+            
+            .profile-content {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Preloader -->
+    <div class="preloader">
+        <div class="loader">
+            <div class="loader-circle"></div>
+            <div class="loader-circle"></div>
+            <div class="loader-circle"></div>
+            <div class="loader-text">LOADING...</div>
+        </div>
+    </div>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <!-- Logo -->
+            <div class="nav-logo">
+                <a href="/dashboard">
+                    <span class="logo-text">CreatorConnect</span>
+                </a>
+            </div>
+
+            <!-- Navigation Links -->
+            <ul class="nav-links">
+                <li><a href="/dashboard" class="active">Dashboard</a></li>
+                <li><a href="/explore">Explore</a></li>
+                <li><a href="/messages">Messages</a></li>
+                <li><a href="/analytics">Analytics</a></li>
+                <li><a href="/campaigns">Campaigns</a></li>
+            </ul>
+
+            <!-- Right Side Navigation Items -->
+            <div class="nav-right">
+                <!-- Profile Logo with Dropdown -->
+                <div class="profile-container">
+                    <div class="profile-logo" id="profileLogo">
+                        <img id="profileImage" src="/img/default-profile.png" alt="Profile">
+                    </div>
+                    <div class="profile-dropdown" id="profileDropdown">
+                        <div class="dropdown-header">
+                            <div class="user-info">
+                                <h4 id="userName">User Name</h4>
+                                <p id="userRole">Role</p>
+                            </div>
+                        </div>
+                        <ul class="dropdown-menu">
+                            <li><a href="/profile" id="viewProfileLink"><i class="fas fa-user"></i> View Profile</a></li>
+                            <li><a href="/profile/edit" id="editProfileLink"><i class="fas fa-edit"></i> Edit Profile</a></li>
+                            <li><a href="/settings"><i class="fas fa-cog"></i> Settings</a></li>
+                            <li class="divider"></li>
+                            <li>
+                                <form id="logoutForm" action="/api/users/logout" method="post">
+                                    <button type="submit" class="logout-btn">
+                                        <i class="fas fa-sign-out-alt"></i> Logout
+                                    </button>
+                                </form>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="profile-content-wrapper">
+        <div class="profile-container">
+            <!-- Show error message if creator is null -->
+            <div th:if="${creator == null}" class="error-container">
+                <h2>Creator Profile Not Found</h2>
+                <p>Sorry, we couldn't find the creator profile you're looking for.</p>
+                <a href="/dashboard" class="btn btn-primary">Return to Dashboard</a>
+            </div>
+            
+            <!-- Only show profile content if creator exists -->
+            <div th:if="${creator != null}">
+                <div class="profile-header">
+                    <div class="profile-avatar">
+                        <img th:if="${creator.profilePhotoUrl != null}" th:src="${creator.profilePhotoUrl}" alt="Profile Photo">
+                        <img th:if="${creator.profilePhotoUrl == null}" th:src="'https://ui-avatars.com/api/?name=' + ${creator.nickname} + '&background=random'" th:alt="${creator.nickname}">
+                    </div>
+                    
+                    <div class="profile-info">
+                        <h1 class="profile-name" th:text="${creator.nickname}">Creator Name</h1>
+                        <span class="profile-handle" th:text="'@' + ${creator.nickname?.toLowerCase()?.replace(' ', '')}">@handle</span>
+                        
+                        <div class="profile-stats">
+                            <div class="stat" th:if="${creator.instagramFollowers != null}">
+                                <span class="stat-value" th:text="${#numbers.formatDecimal(creator.instagramFollowers, 0, 'COMMA', 0, 'POINT')}">0</span>
+                                <span class="stat-label">Instagram</span>
+                            </div>
+                            <div class="stat" th:if="${creator.youtubeSubscribers != null}">
+                                <span class="stat-value" th:text="${#numbers.formatDecimal(creator.youtubeSubscribers, 0, 'COMMA', 0, 'POINT')}">0</span>
+                                <span class="stat-label">YouTube</span>
+                            </div>
+                            <div class="stat" th:if="${creator.tiktokFollowers != null}">
+                                <span class="stat-value" th:text="${#numbers.formatDecimal(creator.tiktokFollowers, 0, 'COMMA', 0, 'POINT')}">0</span>
+                                <span class="stat-label">TikTok</span>
+                            </div>
+                            <div class="stat" th:if="${creator.twitterFollowers != null}">
+                                <span class="stat-value" th:text="${#numbers.formatDecimal(creator.twitterFollowers, 0, 'COMMA', 0, 'POINT')}">0</span>
+                                <span class="stat-label">Twitter</span>
+                            </div>
+                        </div>
+                        
+                        <div class="profile-categories">
+                            <span class="category-tag" th:text="${creator.category}">Category</span>
+                            <span th:if="${creator.contentTags != null}" th:each="tag : ${creator.contentTags.split(',')}" class="category-tag" th:text="${tag.trim()}">Tag</span>
+                        </div>
+                        
+                        <div class="profile-social">
+                            <a th:if="${creator.instagramHandle != null}" th:href="'https://instagram.com/' + ${creator.instagramHandle}" target="_blank" class="social-icon instagram">
+                                <i class="fab fa-instagram"></i>
+                                <span>Instagram</span>
+                            </a>
+                            <a th:if="${creator.youtubeChannel != null}" th:href="'https://youtube.com/c/' + ${creator.youtubeChannel}" target="_blank" class="social-icon youtube">
+                                <i class="fab fa-youtube"></i>
+                                <span>YouTube</span>
+                            </a>
+                            <a th:if="${creator.tiktokHandle != null}" th:href="'https://tiktok.com/@' + ${creator.tiktokHandle}" target="_blank" class="social-icon tiktok">
+                                <i class="fab fa-tiktok"></i>
+                                <span>TikTok</span>
+                            </a>
+                            <a th:if="${creator.twitterHandle != null}" th:href="'https://twitter.com/' + ${creator.twitterHandle}" target="_blank" class="social-icon twitter">
+                                <i class="fab fa-twitter"></i>
+                                <span>Twitter</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="profile-content">
+                    <div class="main-content">
+                        <div class="profile-section">
+                            <h2 class="section-title">About</h2>
+                            <p class="profile-bio" th:text="${creator.bio}">Creator bio goes here...</p>
+                        </div>
+                        
+                        <div class="profile-section" th:if="${portfolioImages != null && !portfolioImages.isEmpty()}">
+                            <h2 class="section-title">Portfolio</h2>
+                            <div class="portfolio-grid">
+                                <div th:each="image : ${portfolioImages}" class="portfolio-item">
+                                    <img th:src="${image}" alt="Portfolio Image">
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="profile-section" th:if="${pastCampaigns != null && !pastCampaigns.isEmpty()}">
+                            <h2 class="section-title">Past Campaigns</h2>
+                            <div th:each="campaign : ${pastCampaigns}" class="campaign-card">
+                                <div class="campaign-image">
+                                    <img th:src="${campaign.imageUrl != null ? campaign.imageUrl : '/img/placeholder.jpg'}" alt="Campaign Image">
+                                </div>
+                                <div class="campaign-details">
+                                    <h3 class="campaign-title" th:text="${campaign.campaignName}">Campaign Title</h3>
+                                    <p class="campaign-brand" th:text="${campaign.brandName}">Brand Name</p>
+                                    <p class="campaign-date" th:text="${#dates.format(campaign.createdAt, 'MMM dd, yyyy')}">Campaign Date</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="sidebar">
+                        <div class="profile-section">
+                            <h2 class="section-title">Contact</h2>
+                            <p th:if="${creator.website != null}">
+                                <strong>Website:</strong> 
+                                <a th:href="${creator.website}" target="_blank" th:text="${creator.website}">Website</a>
+                            </p>
+                            <p th:if="${creator.email != null}">
+                                <strong>Email:</strong> 
+                                <a th:href="'mailto:' + ${creator.email}" th:text="${creator.email}">Email</a>
+                            </p>
+                            <p th:if="${creator.ratePerPost != null}">
+                                <strong>Rate per Post:</strong> 
+                                <span th:text="${creator.ratePerPost}">$1000-$2000</span>
+                            </p>
+                            
+                            <a href="#" class="contact-btn">Contact Creator</a>
+                        </div>
+                        
+                        <div class="profile-section">
+                            <h2 class="section-title">Stats</h2>
+                            <div class="stats-list">
+                                <div class="stat-item">
+                                    <span class="stat-label">Engagement Rate:</span>
+                                    <span class="stat-value">4.5%</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-label">Avg. Likes:</span>
+                                    <span class="stat-value">3,500</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-label">Avg. Comments:</span>
+                                    <span class="stat-value">120</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-label">Audience Age:</span>
+                                    <span class="stat-value">18-34</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-label">Audience Gender:</span>
+                                    <span class="stat-value">60% Female, 40% Male</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <!-- <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-content">
+                <p>&copy; 2023 CreatorConnect. All rights reserved.</p>
+            </div>
+        </div>
+    </footer> -->
+
+    <!-- Scripts -->
+    <script src="/js/script.js"></script>
+    <script>
+        // Hide preloader when page is loaded
+        window.addEventListener('load', function() {
+            const preloader = document.querySelector('.preloader');
+            if (preloader) {
+                preloader.style.opacity = '0';
+                setTimeout(() => {
+                    preloader.style.display = 'none';
+                }, 500);
+            }
+        });
+    </script>
+</body>
+</html>

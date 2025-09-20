@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Creator Profile</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/profile.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Preloader -->
+    <div class="preloader">
+        <div class="loader">
+            <div class="loader-circle"></div>
+            <div class="loader-circle"></div>
+            <div class="loader-circle"></div>
+            <div class="loader-text">LOADING...</div>
+        </div>
+    </div>
+
+    <div class="container profile-container">
+        <div class="forms-container">
+            <div class="form-section active creator-profile-section">
+                <h2>Creator Profile</h2>
+                <p class="profile-intro">Complete your profile to help brands find you for collaborations.</p>
+                
+                <!-- Success/Error Messages will be displayed here -->
+                <div id="messageContainer"></div>
+                
+                <form id="creatorProfileForm" class="form">
+                    <div class="input-group">
+                        <i class="fa-user-circle fas"></i>
+                        <input type="text" id="creatorNickname" placeholder="Nickname/Stage Name" required>
+                    </div>
+                    <div class="input-group">
+                        <i class="fa-briefcase fas"></i>
+                        <input type="text" id="creatorCategory" placeholder="Content Category (e.g., Fashion, Gaming)" required>
+                    </div>
+                    <div class="input-group">
+                        <i class="fa-globe fas"></i>
+                        <input type="url" id="creatorWebsite" placeholder="Website/Portfolio URL">
+                    </div>
+                    <div class="input-group">
+                        <i class="fa-info-circle fas"></i>
+                        <textarea id="creatorBio" placeholder="Bio/About Me" required></textarea>
+                    </div>
+                    
+                    <h3>Social Media Platforms</h3>
+                    
+                    <div class="input-group">
+                        <i class="fa-instagram fab"></i>
+                        <input type="text" id="instagramHandle" placeholder="Instagram Handle">
+                    </div>
+                    <div class="input-group">
+                        <i class="fa-instagram fab"></i>
+                        <input type="number" id="instagramFollowers" placeholder="Instagram Followers">
+                    </div>
+                    
+                    <div class="input-group">
+                        <i class="fa-whatsapp fab"></i>
+                        <input type="text" id="tiktokHandle" placeholder="Whatsapp number">
+                    </div>
+                    <div class="input-group">
+                        <i class="fa-whatsapp fab"></i>
+                        <input type="number" id="tiktokFollowers" placeholder="Whatsapp number">
+                    </div>
+                    
+                    <div class="input-group">
+                        <i class="fa-youtube fab"></i>
+                        <input type="text" id="youtubeChannel" placeholder="YouTube Channel">
+                    </div>
+                    <div class="input-group">
+                        <i class="fa-youtube fab"></i>
+                        <input type="number" id="youtubeSubscribers" placeholder="YouTube Subscribers">
+                    </div>
+                    
+                    <div class="input-group">
+                        <i class="fa-twitter fab"></i>
+                        <input type="text" id="twitterHandle" placeholder="Twitter Handle">
+                    </div>
+                    <div class="input-group">
+                        <i class="fa-twitter fab"></i>
+                        <input type="number" id="twitterFollowers" placeholder="Twitter Followers">
+                    </div>
+                    
+                    <h3>Additional Information</h3>
+                    
+                    <div class="input-group">
+                        <i class="fa-dollar-sign fas"></i>
+                        <input type="text" id="ratePerPost" placeholder="Average Rate Per Post">
+                    </div>
+                    
+                    <div class="input-group">
+                        <i class="fa-tags fas"></i>
+                        <input type="text" id="contentTags" placeholder="Content Tags (comma separated)">
+                    </div>
+                    
+                    <div class="input-group">
+                        <i class="fa-camera fas"></i>
+                        <label for="portfolioUpload" class="file-upload-label">
+                            <span>Upload Portfolio Images</span>
+                            <input type="file" id="portfolioUpload" multiple accept="image/*">
+                        </label>
+                        <!-- Portfolio images will be displayed here -->
+                        <div class="portfolio-preview"></div>
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button type="submit" class="btn">Complete Profile</button>
+                        <a href="/" class="btn-secondary">Back to Login</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    <script src="js/profile.js"></script>
+</body>
+</html> 

@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="fragments/template :: head(title='Create Campaign')">
+    <title>Create Campaign</title>
+    <!-- These will be replaced by the template -->
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body th:attr="data-role=${session.userRole}">
+    <!-- Preloader -->
+    <div th:replace="fragments/template :: preloader"></div>
+
+    <!-- Navigation Bar -->
+    <!-- <nav th:replace="fragments/template :: navbar('campaigns')"></nav> -->
+
+    <!-- Main Content -->
+    <main class="campaign-form-content">
+        <div class="campaign-container">
+            <div class="page-header">
+                <h1>Create New Campaign</h1>
+                <p>Fill out the form below to create a new campaign for creators</p>
+            </div>
+            
+            <div class="campaign-form-wrapper">
+                <form id="campaignForm" class="form" th:action="@{/api/campaigns}" method="post" enctype="multipart/form-data">
+                    <!-- Display flash messages if any -->
+                    <div th:if="${success}" class="alert alert-success" th:text="${success}"></div>
+                    <div th:if="${error}" class="alert alert-danger" th:text="${error}"></div>
+                    
+                    <div class="form-section">
+                        <h3>Basic Information</h3>
+                        
+                        <div class="form-group">
+                            <label for="campaignName">Campaign Name</label>
+                            <input type="text" id="campaignName" name="name" placeholder="Enter campaign name" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="campaignDescription">Campaign Description</label>
+                            <textarea id="campaignDescription" name="description" placeholder="Describe your campaign" rows="4" required></textarea>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="campaignBudget">Budget</label>
+                                <input type="number" id="campaignBudget" name="budget" placeholder="Budget amount" min="1" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="campaignCurrency">Currency</label>
+                                <select id="campaignCurrency" name="currency" required>
+                                    <option value="USD">USD</option>
+                                    <option value="EUR">EUR</option>
+                                    <option value="GBP">GBP</option>
+                                    <option value="INR">INR</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="campaignCategory">Category</label>
+                            <select id="campaignCategory" name="category" required>
+                                <option value="">Select a category</option>
+                                <option value="fashion">Fashion</option>
+                                <option value="beauty">Beauty</option>
+                                <option value="technology">Technology</option>
+                                <option value="food">Food & Beverage</option>
+                                <option value="travel">Travel</option>
+                                <option value="fitness">Fitness</option>
+                                <option value="gaming">Gaming</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="campaignDeadline">Application Deadline</label>
+                            <input type="date" id="campaignDeadline" name="applicationDeadline" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-section">
+                        <h3>Creator Requirements</h3>
+                        
+                        <div class="form-group">
+                            <label>Required Platforms</label>
+                            <div class="checkbox-group">
+                                <label class="checkbox-label">
+                                    <input type="checkbox" name="requiredPlatforms" value="instagram">
+                                    <span class="checkbox-custom"></span>
+                                    Instagram
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" name="requiredPlatforms" value="tiktok">
+                                    <span class="checkbox-custom"></span>
+                                    TikTok
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" name="requiredPlatforms" value="youtube">
+                                    <span class="checkbox-custom"></span>
+                                    YouTube
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" name="requiredPlatforms" value="twitter">
+                                    <span class="checkbox-custom"></span>
+                                    Twitter
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="minFollowers">Minimum Followers</label>
+                            <input type="number" id="minFollowers" name="minFollowers" placeholder="Minimum followers required" min="0">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="contentType">Content Type</label>
+                            <select id="contentType" name="contentType">
+                                <option value="">Select content type</option>
+                                <option value="photo">Photo</option>
+                                <option value="video">Video</option>
+                                <option value="story">Story</option>
+                                <option value="reel">Reel/Short</option>
+                                <option value="review">Review</option>
+                                <option value="any">Any</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-section">
+                        <h3>Campaign Details</h3>
+                        
+                        <div class="form-group">
+                            <label for="campaignBrief">Campaign Brief</label>
+                            <textarea id="campaignBrief" name="brief" placeholder="Detailed instructions for creators" rows="6"></textarea>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="campaignImage">Campaign Image</label>
+                            <div class="file-upload">
+                                <input type="file" id="campaignImage" name="image" accept="image/*">
+                                <label for="campaignImage" class="file-upload-label">
+                                    <i class="fas fa-cloud-upload-alt"></i>
+                                    <span>Choose an image</span>
+                                </label>
+                                <div class="file-preview" id="imagePreview"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="campaignTags">Tags</label>
+                            <input type="text" id="campaignTags" name="tags" placeholder="Enter tags separated by commas">
+                            <!-- Hidden input for tags will be added by JavaScript -->
+                        </div>
+                    </div>
+                    
+                    <div class="form-actions">
+                        <a href="/campaigns" class="btn-secondary">Cancel</a>
+                        <button type="submit" class="btn">Create Campaign</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer th:replace="fragments/template :: footer"></footer>
+
+    <!-- Scripts -->
+    <th:block th:replace="fragments/template :: scripts"></th:block>
+    <script src="/js/campaign-form.js"></script>
+</body>
+</html> 

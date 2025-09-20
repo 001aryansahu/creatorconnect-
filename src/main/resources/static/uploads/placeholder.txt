@@ -1,0 +1,2 @@
+This directory contains uploaded files for the application.
+The actual image files would be uploaded by users in a real deployment. 

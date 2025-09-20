@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brand Profile</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/profile.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Preloader -->
+    <div class="preloader">
+        <div class="loader">
+            <div class="loader-circle"></div>
+            <div class="loader-circle"></div>
+            <div class="loader-circle"></div>
+            <div class="loader-text">LOADING...</div>
+        </div>
+    </div>
+
+    <div class="container profile-container">
+        <div class="forms-container">
+            <div class="form-section brand-profile-section active">
+                <h2>Brand Profile</h2>
+                <p class="profile-intro">Complete your brand profile to connect with creators for your campaigns.</p>
+                
+                <!-- Success/Error Messages will be displayed here -->
+                <div id="messageContainer"></div>
+                
+                <form id="brandProfileForm" class="form">
+                    <div class="input-group">
+                        <i class="fas fa-building"></i>
+                        <input type="text" id="companyName" placeholder="Company/Brand Name" required>
+                    </div>
+                    <div class="input-group">
+                        <i class="fas fa-industry"></i>
+                        <input type="text" id="industry" placeholder="Industry" required>
+                    </div>
+                    <div class="input-group">
+                        <i class="fas fa-globe"></i>
+                        <input type="url" id="companyWebsite" placeholder="Company Website" required>
+                    </div>
+                    <div class="input-group">
+                        <i class="fas fa-info-circle"></i>
+                        <textarea id="companyDescription" placeholder="Company Description" required></textarea>
+                    </div>
+                    
+                    <h3>Company Details</h3>
+                    
+                    <div class="input-group">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <input type="text" id="location" placeholder="Headquarters Location" required>
+                    </div>
+                    <div class="input-group">
+                        <i class="fas fa-users"></i>
+                        <input type="number" id="companySize" placeholder="Company Size (# of employees)">
+                    </div>
+                    <div class="input-group">
+                        <i class="fas fa-calendar-alt"></i>
+                        <input type="number" id="foundingYear" placeholder="Year Founded">
+                    </div>
+                    
+                    <h3>Marketing Information</h3>
+                    
+                    <div class="input-group">
+                        <i class="fas fa-bullseye"></i>
+                        <input type="text" id="targetAudience" placeholder="Target Audience" required>
+                    </div>
+                    <div class="input-group">
+                        <i class="fas fa-bullhorn"></i>
+                        <textarea id="campaignGoals" placeholder="Campaign Goals & Objectives" required></textarea>
+                    </div>
+                    <div class="input-group">
+                        <i class="fas fa-dollar-sign"></i>
+                        <input type="text" id="marketingBudget" placeholder="Marketing Budget Range">
+                    </div>
+                    
+                    <div class="input-group">
+                        <i class="fas fa-image"></i>
+                        <label for="logoUpload" class="file-upload-label">
+                            <span>Upload Company Logo</span>
+                            <input type="file" id="logoUpload" accept="image/*">
+                        </label>
+                        <div id="logoPreview" class="portfolio-preview"></div>
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button type="submit" class="btn">Complete Profile</button>
+                        <a href="/" class="btn-secondary">Back to Login</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    <script src="js/profile.js"></script>
+</body>
+</html> 

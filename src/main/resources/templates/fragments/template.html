@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:fragment="head(title)">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${title}">CreatorConnect</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" th:if="${title == 'Campaigns'}" href="/css/campaigns.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <!-- Additional CSS can be included in specific pages -->
+    <th:block th:replace="${extraCSS} ?: ~{}"></th:block>
+</head>
+<body>
+    <!-- Preloader Fragment -->
+    <div th:fragment="preloader" class="preloader">
+        <div class="loader">
+            <div class="loader-circle"></div>
+            <div class="loader-circle"></div>
+            <div class="loader-circle"></div>
+            <div class="loader-text">LOADING...</div>
+        </div>
+    </div>
+
+    <!-- Navigation Bar Fragment -->
+    <nav th:fragment="navbar(activeLink)" class="navbar">
+        <div class="nav-container">
+            <!-- Logo -->
+            <div class="nav-logo">
+                <a href="/dashboard">
+                    <span class="logo-text">CreatorConnect</span>
+                </a>
+            </div>
+            <!-- -->
+            <!-- Navigation Links -->
+            <ul class="nav-links">
+                <li><a href="/dashboard" th:class="${activeLink == 'dashboard'} ? 'active' : ''">Dashboard</a></li>
+                <li ><a href="/campaigns"   th:class="${activeLink == 'campaigns'} ? 'active' : ''">Campaigns</a></li>
+                <li><a href="/buy" th:class="${activeLink == 'analytics'} ? 'active' : ''">Analytics</a></li>
+                <li><a href="/buy" th:class="${activeLink == 'explore'} ? 'active' : ''">Explore</a></li>
+                <li><a href="/buy" th:class="${activeLink == 'messages'} ? 'active' : ''">Messages</a></li>
+
+                
+            </ul>
+            <!-- Right Side Navigation Items -->
+            <div class="nav-right">
+                <!-- Action Button (Only visible for brands) -->
+                <a href="/campaign-form" class="action-btn brand-only" id="newCampaignBtn" th:if="${session.userRole == 'BRAND'}">
+                    <i class="fa-plus fas"></i>
+                    <span>New Campaign</span>
+                </a>
+
+                <!-- Profile Logo with Dropdown -->
+                <div class="profile-container">
+                    <div class="profile-logo" id="profileLogo">
+                        <img id="profileImage" src="/img/default-profile.png" alt="Profile">
+                    </div>
+                    <div class="profile-dropdown" id="profileDropdown">
+                        <div class="dropdown-header">
+                            <div class="user-info">
+                                <h4 id="userName">User Name</h4>
+                                <p id="userRole">Role</p>
+                            </div>
+                        </div>
+                        <ul class="dropdown-menu">
+                            <li><a href="/profile" id="viewProfileLink"><i class=""></i></a></li>
+                            <li><a href="/profile/edit" id="editProfileLink"><i class=""></i></a></li>
+                            <!-- <li><a href="/settings"><i class="fa-cog fas"></i> Settings</a></li> -->
+                            <li class="divider"></li>
+                            <li>
+                                <form id="logoutForm" action="/api/users/logout" method="post">
+                                    <input type="hidden" th:name="${_csrf != null ? _csrf.parameterName : ''}" th:value="${_csrf != null ? _csrf.token : ''}"/>
+                                    <button type="submit" class="logout-btn">
+                                        <i class="fa-sign-out-alt fas"></i> Logout
+                                    </button>
+                                </form>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content Container -->
+    <div th:fragment="main-container" class="main-container">
+        <div class="content-wrapper">
+            <!-- Content will be inserted here -->
+            <th:block th:replace="${content} ?: ~{}"></th:block>
+        </div>
+    </div>
+
+    <!-- Footer Fragment -->
+    <!-- <footer th:fragment="footer" class="footer">
+        <div class="footer-container">
+            <div class="footer-content">
+                <p>&copy; 2023 CreatorConnect. All rights reserved.</p>
+            </div>
+        </div>
+    </footer> -->
+
+    <!-- Common Scripts Fragment -->
+    <th:block th:fragment="scripts">
+        <script src="/js/script.js"></script>
+        <script src="/js/logout.js"></script>
+        <script src="/js/dashboard.js"></script>
+        <!-- Additional scripts can be included in specific pages -->
+        <th:block th:replace="${extraScripts} ?: ~{}"></th:block>
+    </th:block>
+</body>
+</html> 

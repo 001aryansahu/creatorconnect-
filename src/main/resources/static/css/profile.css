@@ -1,0 +1,120 @@
+/* Profile Form Styles */
+
+/* Portfolio Preview Container */
+.portfolio-preview {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+/* Portfolio Image Preview */
+.portfolio-image-preview {
+    position: relative;
+    width: 100px;
+    height: 100px;
+    border-radius: 5px;
+    overflow: hidden;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.portfolio-image-preview img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.remove-image {
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    width: 20px;
+    height: 20px;
+    background-color: rgba(255, 0, 0, 0.7);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 16px;
+    line-height: 1;
+}
+
+.remove-image:hover {
+    background-color: rgba(255, 0, 0, 0.9);
+}
+
+/* File Upload Label */
+.file-upload-label {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 15px;
+    background-color: #f5f5f5;
+    border: 1px dashed #ccc;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.file-upload-label:hover {
+    background-color: #e9e9e9;
+    border-color: #aaa;
+}
+
+.file-upload-label span {
+    margin-left: 8px;
+}
+
+/* Hide the actual file input */
+input[type="file"] {
+    display: none;
+}
+
+/* Form Section Styling */
+.form-section h3 {
+    margin-top: 25px;
+    margin-bottom: 15px;
+    color: #333;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 8px;
+}
+
+/* Error Message */
+.error-message {
+    color: #d9534f;
+    background-color: #f9eaea;
+    border: 1px solid #f5c6cb;
+    padding: 10px 15px;
+    border-radius: 5px;
+    margin-bottom: 20px;
+}
+
+/* Success Message */
+.success-message {
+    color: #5cb85c;
+    background-color: #eaf9ea;
+    border: 1px solid #c6f5c6;
+    padding: 10px 15px;
+    border-radius: 5px;
+    margin-bottom: 20px;
+}
+
+/* Info Message */
+.info-message {
+    color: #5bc0de;
+    background-color: #eaf6f9;
+    border: 1px solid #c6e6f5;
+    padding: 10px 15px;
+    border-radius: 5px;
+    margin-bottom: 20px;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+    .portfolio-image-preview {
+        width: 80px;
+        height: 80px;
+    }
+} 
